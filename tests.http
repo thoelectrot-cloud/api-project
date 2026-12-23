@@ -1,0 +1,190 @@
+@base = http://localhost:3000
+
+### users: create 201
+POST {{base}}/users
+Content-Type: application/json
+
+{"name":"Sam","email":"sam@test.com"}
+
+### users: invalid 400
+POST {{base}}/users
+Content-Type: application/json
+
+{}
+
+### users: list
+GET {{base}}/users
+
+### users: one
+GET {{base}}/users/1
+
+### users: update
+PATCH {{base}}/users/1
+Content-Type: application/json
+
+{"name":"Sam","email":"sam@test.com"}
+
+### users: unknown id 404
+GET {{base}}/users/9999
+
+### projects: create 201
+POST {{base}}/projects
+Content-Type: application/json
+
+{"name":"Website","userId":1}
+
+### projects: invalid 400
+POST {{base}}/projects
+Content-Type: application/json
+
+{}
+
+### projects: list
+GET {{base}}/projects
+
+### projects: one
+GET {{base}}/projects/1
+
+### projects: update
+PATCH {{base}}/projects/1
+Content-Type: application/json
+
+{"name":"Website","userId":1}
+
+### projects: unknown id 404
+GET {{base}}/projects/9999
+
+### tasks: create 201
+POST {{base}}/tasks
+Content-Type: application/json
+
+{"title":"Home page","projectId":1}
+
+### tasks: invalid 400
+POST {{base}}/tasks
+Content-Type: application/json
+
+{}
+
+### tasks: list
+GET {{base}}/tasks
+
+### tasks: one
+GET {{base}}/tasks/1
+
+### tasks: update
+PATCH {{base}}/tasks/1
+Content-Type: application/json
+
+{"title":"Home page","projectId":1}
+
+### tasks: unknown id 404
+GET {{base}}/tasks/9999
+
+### comments: create 201
+POST {{base}}/comments
+Content-Type: application/json
+
+{"text":"Nice","userId":1,"taskId":1}
+
+### comments: invalid 400
+POST {{base}}/comments
+Content-Type: application/json
+
+{}
+
+### comments: list
+GET {{base}}/comments
+
+### comments: one
+GET {{base}}/comments/1
+
+### comments: update
+PATCH {{base}}/comments/1
+Content-Type: application/json
+
+{"text":"Nice","userId":1,"taskId":1}
+
+### comments: unknown id 404
+GET {{base}}/comments/9999
+
+### tags: create 201
+POST {{base}}/tags
+Content-Type: application/json
+
+{"name":"urgent"}
+
+### tags: invalid 400
+POST {{base}}/tags
+Content-Type: application/json
+
+{}
+
+### tags: list
+GET {{base}}/tags
+
+### tags: one
+GET {{base}}/tags/1
+
+### tags: update
+PATCH {{base}}/tags/1
+Content-Type: application/json
+
+{"name":"urgent"}
+
+### tags: unknown id 404
+GET {{base}}/tags/9999
+
+### attachments: create 201
+POST {{base}}/attachments
+Content-Type: application/json
+
+{"fileName":"a.png","url":"https://example.com/a.png","taskId":1}
+
+### attachments: invalid 400
+POST {{base}}/attachments
+Content-Type: application/json
+
+{}
+
+### attachments: list
+GET {{base}}/attachments
+
+### attachments: one
+GET {{base}}/attachments/1
+
+### attachments: update
+PATCH {{base}}/attachments/1
+Content-Type: application/json
+
+{"fileName":"a.png","url":"https://example.com/a.png","taskId":1}
+
+### attachments: unknown id 404
+GET {{base}}/attachments/9999
+
+### add tag to task
+POST {{base}}/tasks/1/tags/1
+
+### filter and sort
+GET {{base}}/tasks?done=false&sort=title&page=1
+
+### remove tag
+DELETE {{base}}/tasks/1/tags/1
+
+### attachments: delete
+DELETE {{base}}/attachments/1
+
+### tags: delete
+DELETE {{base}}/tags/1
+
+### comments: delete
+DELETE {{base}}/comments/1
+
+### tasks: delete
+DELETE {{base}}/tasks/1
+
+### projects: delete
+DELETE {{base}}/projects/1
+
+### users: delete
+DELETE {{base}}/users/1
